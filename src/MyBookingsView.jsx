@@ -45,10 +45,10 @@ export default function MyBookingsView() {
       setBookings((prev) =>
         prev.map((item) => (cancelledIds.has(item.id) ? {...item, status: 'cancelled'} : item)),
       );
-      setConfirmTarget(null);
     } catch (err) {
       setError(err.message);
     } finally {
+      setConfirmTarget(null);
       setCancelling(false);
     }
   };
