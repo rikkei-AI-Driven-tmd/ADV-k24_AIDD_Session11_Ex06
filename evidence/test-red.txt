@@ -1,0 +1,46 @@
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (242.2848ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (3.7848ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (13.9869ms)
+✔ hai lịch liền kề đều được nhận (14.5609ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (15.319ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (7.9378ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (15.8297ms)
+✔ hủy lịch không tồn tại trả 404 (4.7381ms)
+✔ tiêu chí 1: hủy lịch trong tương lai thì được (252.8471ms)
+✖ tiêu chí 2: hủy lịch đã qua bị từ chối 409, lịch vẫn "Đã đặt" (20.8585ms)
+✖ tiêu chí 2: hủy lịch đã bắt đầu trong hôm nay bị từ chối 409, lịch vẫn "Đã đặt" (20.5467ms)
+✖ tiêu chí 3: "Hủy các buổi còn lại" chỉ hủy những buổi chưa bắt đầu (16.8507ms)
+✖ tiêu chí 3: "Hủy các buổi còn lại" khi tất cả các buổi đều đã qua trả 409 (14.161ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 9
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 509.999
+
+✖ failing tests:
+
+test at tests\cancel-past-booking.test.js:27:1
+✖ tiêu chí 2: hủy lịch đã qua bị từ chối 409, lịch vẫn "Đã đặt" (20.8585ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  200 !== 409
+
+test at tests\cancel-past-booking.test.js:36:1
+✖ tiêu chí 2: hủy lịch đã bắt đầu trong hôm nay bị từ chối 409, lịch vẫn "Đã đặt" (20.5467ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  200 !== 409
+
+test at tests\cancel-past-booking.test.js:46:1
+✖ tiêu chí 3: "Hủy các buổi còn lại" chỉ hủy những buổi chưa bắt đầu (16.8507ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  actual: [ 7, 8, 9 ], expected: [ 9 ]
+
+test at tests\cancel-past-booking.test.js:72:1
+✖ tiêu chí 3: "Hủy các buổi còn lại" khi tất cả các buổi đều đã qua trả 409 (14.161ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  200 !== 409
